@@ -249,6 +249,11 @@ jobs:
         run: |
           echo "STAGE=merge" >> "$GITHUB_ENV"
           reason=""
+          # 한계: pull_request에서는 PR 브랜치의 이 워크플로 파일이 실행되므로, 이 파일을 고친 PR은
+          # 아래 .github 검사도 바꿀 수 있습니다. 대신 기본 GITHUB_TOKEN은 .github/workflows 파일을
+          # 바꾸는 머지를 할 수 없어(workflows 권한 없음) 그런 PR은 GitHub가 자동 머지를 거부합니다.
+          # 다만 고친 워크플로가 다른 동작을 하는 것까지는 막지 못하므로, 완전한 보장이 필요하면
+          # 저장소 설정의 브랜치 보호 규칙(설정 변경 필요)을 함께 써야 합니다.
           if [ "$SENSITIVE" = "true" ]; then
             reason="바뀐 코드에 휴대폰 번호·주민등록번호·API 키로 보이는 값이 있습니다. 리뷰 댓글 위쪽의 위치를 확인해 고쳐 주세요."
           elif [ "$GITHUB_CHANGED" = "true" ]; then
