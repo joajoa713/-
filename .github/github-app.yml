@@ -30,6 +30,10 @@ scripts:
               $files = @{
                 "/" = @("index.html", "text/html; charset=utf-8");
                 "/index.html" = @("index.html", "text/html; charset=utf-8");
+                "/schedule.html" = @("schedule.html", "text/html; charset=utf-8");
+                "/booths.html" = @("booths.html", "text/html; charset=utf-8");
+                "/sessions.html" = @("sessions.html", "text/html; charset=utf-8");
+                "/directions.html" = @("directions.html", "text/html; charset=utf-8");
                 "/style.css" = @("style.css", "text/css; charset=utf-8");
                 "/script.js" = @("script.js", "text/javascript; charset=utf-8")
               };

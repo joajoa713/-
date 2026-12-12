@@ -57,6 +57,18 @@ a { color: inherit; text-decoration: none; }
 button, a { touch-action: manipulation; }
 [hidden] { display: none !important; }
 :focus-visible { outline: 3px solid var(--focus); outline-offset: 5px; }
+.skip-link {
+  position: absolute;
+  left: 16px;
+  top: 16px;
+  z-index: 10;
+  padding: 12px 20px;
+  border-radius: 12px;
+  background: var(--paper);
+  color: var(--ink);
+  transform: translateY(-200%);
+}
+.skip-link:focus { transform: translateY(0); }
 
 .site-header { border-bottom: 1px solid var(--header-border); background: var(--paper); }
 .navigation {
@@ -99,7 +111,7 @@ button, a { touch-action: manipulation; }
   font-weight: 700;
 }
 .nav-menu [aria-current="page"] { background: var(--mist); color: var(--ink); }
-.nav-menu button:hover { background: var(--pink); }
+.nav-menu a:hover, .nav-menu button:hover { background: var(--pink); }
 
 main { max-width: 1180px; margin: auto; padding: 0 0 48px; background: var(--paper); }
 .hero {
@@ -233,6 +245,46 @@ dialog::backdrop { background: rgb(41 52 81 / 55%); }
 dialog h2 { text-align: center; }
 .dialog-close { width: 100%; min-height: 48px; margin-top: 24px; border: 0; border-radius: 999px; background: var(--strong-bg); color: var(--button-ink); font-weight: 700; }
 
+.detail-page { min-height: calc(100vh - 120px); padding: 32px 20px 48px; }
+.page-heading {
+  margin-bottom: 32px;
+  padding: 28px 20px;
+  border-radius: 24px;
+  background: linear-gradient(145deg, var(--sky), var(--mist), var(--pink));
+}
+.page-heading h1 { font-size: clamp(30px, 5vw, 48px); overflow-wrap: anywhere; }
+.page-heading .eyebrow { margin-bottom: 12px; }
+.page-heading p:last-child { margin-bottom: 0; }
+.info-card { padding: 24px 20px; border: 1px solid var(--header-border); border-radius: 20px; background: var(--paper); overflow-wrap: anywhere; }
+.info-card p { margin: 12px 0 0; }
+.info-card dl { display: grid; gap: 4px; margin: 20px 0 0; }
+.info-card dt { color: var(--muted-ink); font-size: 16px; font-weight: 700; }
+.info-card dd { margin: 0 0 12px; }
+.info-card dd:last-child { margin-bottom: 0; }
+.timeline { list-style: none; margin: 0; padding: 0 0 0 20px; border-left: 3px solid var(--accent); }
+.timeline > li { position: relative; margin-bottom: 28px; }
+.timeline > li:last-child { margin-bottom: 0; }
+.timeline > li::before { content: ""; position: absolute; left: -28px; top: 10px; width: 13px; height: 13px; border-radius: 50%; background: var(--accent); }
+.timeline-time { margin: 0 0 12px; color: var(--accent); font-size: 22px; font-weight: 800; font-variant-numeric: tabular-nums; }
+.booth-grid { display: grid; gap: 20px; }
+.booth-card { border-top: 6px solid var(--accent); }
+.booth-card .department { margin: 0 0 10px; color: var(--muted-ink); font-weight: 700; }
+.safety-note { padding: 16px; margin-top: 20px; border-radius: 12px; background: var(--mist); }
+.safety-note h3 { margin: 0; font-size: 18px; }
+.session-summary { padding: 20px; background: var(--mist); border-radius: 16px; font-weight: 700; }
+.table-scroll { max-width: 100%; overflow-x: auto; border: 1px solid var(--header-border); border-radius: 16px; }
+.session-table { width: 100%; min-width: 760px; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.session-table caption { padding: 20px; text-align: left; font-size: 20px; font-weight: 700; }
+.session-table th, .session-table td { padding: 18px 14px; border-top: 1px solid var(--header-border); text-align: left; white-space: nowrap; }
+.session-table thead, .session-table tbody th { background: var(--mist); }
+.session-table .second-session > * { border-top: 3px solid var(--accent); }
+.detail-section { margin-top: 24px; }
+.place-list { padding-left: 24px; margin-bottom: 0; }
+.place-list li { padding: 8px 0; }
+.map-placeholder { display: grid; justify-items: center; padding: 32px 20px; margin-top: 20px; border: 2px dashed var(--accent); border-radius: 24px; background: var(--mist); text-align: center; }
+.map-placeholder > span { font-size: 48px; color: var(--accent); }
+.map-placeholder p { margin: 8px 0; }
+
 @media (min-width: 760px) {
   .navigation { padding: 20px 32px; }
   main { padding: 0 0 64px; }
@@ -249,6 +301,13 @@ dialog h2 { text-align: center; }
   .card-icon { width: 88px; height: 88px; font-size: 44px; }
   .registration { margin: 32px 40px 0; }
   .registration-button { min-height: 84px; padding: 20px 32px; font-size: 26px; }
+  .detail-page { padding: 40px 40px 64px; }
+  .page-heading { padding: 40px; }
+  .booth-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .info-card { padding: 28px; }
+  .timeline > li { display: grid; grid-template-columns: 170px minmax(0, 1fr); align-items: start; gap: 20px; }
+  .timeline-time { padding-top: 24px; font-size: 22px; }
+  .timeline > li::before { top: 36px; }
 }
 
 @media (min-width: 1040px) {
