@@ -110,10 +110,13 @@ menuToggle.addEventListener("click", () => {
   menuToggle.innerHTML = `<span aria-hidden="true">${isOpen ? "×" : "☰"}</span> 메뉴 ${isOpen ? "닫기" : "열기"}`;
 });
 
-navMenu.querySelector("a").addEventListener("click", () => {
-  closeMenu();
-  document.querySelector("#festival-title").setAttribute("tabindex", "-1");
-  document.querySelector("#festival-title").focus({ preventScroll: true });
+navMenu.querySelectorAll('a[href^="#"]').forEach((link) => {
+  link.addEventListener("click", () => {
+    closeMenu();
+    const heading = document.querySelector("h1");
+    heading.setAttribute("tabindex", "-1");
+    heading.focus({ preventScroll: true });
+  });
 });
 
 document.addEventListener("keydown", (event) => {
@@ -136,5 +139,7 @@ document.querySelectorAll("[data-coming-soon]").forEach((button) => {
   button.addEventListener("click", () => comingSoon.showModal());
 });
 
-updateFestival();
-window.setInterval(updateFestival, 1000);
+if (statusText) {
+  updateFestival();
+  window.setInterval(updateFestival, 1000);
+}

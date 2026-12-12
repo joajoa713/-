@@ -9,6 +9,7 @@
     <script src="script.js" defer></script>
   </head>
   <body>
+    <a class="skip-link" href="#home">본문으로 건너뛰기</a>
     <header class="site-header">
       <nav class="navigation" aria-label="주 메뉴">
         <a class="brand" href="#home" aria-label="2026 마소 학교 축제 홈">
@@ -23,15 +24,15 @@
         </div>
         <ul class="nav-menu" id="nav-menu">
           <li><a href="#home" aria-current="page">홈</a></li>
-          <li><button type="button" data-coming-soon>시간표</button></li>
-          <li><button type="button" data-coming-soon>부스 안내</button></li>
-          <li><button type="button" data-coming-soon>회차 시간표</button></li>
-          <li><button type="button" data-coming-soon>오시는 길</button></li>
+          <li><a href="schedule.html">시간표</a></li>
+          <li><a href="booths.html">부스 안내</a></li>
+          <li><a href="sessions.html">회차 시간표</a></li>
+          <li><a href="directions.html">오시는 길</a></li>
         </ul>
       </nav>
     </header>
 
-    <main id="home">
+    <main id="home" tabindex="-1">
       <section class="hero" aria-labelledby="festival-title">
         <div class="hero-decoration" aria-hidden="true">
           <span>✳</span><span>✿</span><span>✳</span>
@@ -63,22 +64,22 @@
           <span aria-hidden="true">↗</span>
         </div>
         <div class="shortcut-grid">
-          <button class="shortcut-card" type="button" data-coming-soon>
+          <a class="shortcut-card" href="schedule.html">
             <span class="card-icon" aria-hidden="true">◷</span>
             <span>시간표</span><span class="card-arrow" aria-hidden="true">↗</span>
-          </button>
-          <button class="shortcut-card" type="button" data-coming-soon>
+          </a>
+          <a class="shortcut-card" href="booths.html">
             <span class="card-icon" aria-hidden="true">⚑</span>
             <span>부스 안내</span><span class="card-arrow" aria-hidden="true">↗</span>
-          </button>
-          <button class="shortcut-card" type="button" data-coming-soon>
+          </a>
+          <a class="shortcut-card" href="sessions.html">
             <span class="card-icon" aria-hidden="true">▦</span>
             <span>회차 시간표</span><span class="card-arrow" aria-hidden="true">↗</span>
-          </button>
-          <button class="shortcut-card" type="button" data-coming-soon>
+          </a>
+          <a class="shortcut-card" href="directions.html">
             <span class="card-icon" aria-hidden="true">⌖</span>
             <span>오시는 길</span><span class="card-arrow" aria-hidden="true">↗</span>
-          </button>
+          </a>
         </div>
       </section>
 
