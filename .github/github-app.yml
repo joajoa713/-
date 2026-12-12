@@ -4,10 +4,24 @@ scripts:
       & {
         $ErrorActionPreference = "Stop";
         $root = (Get-Location).Path;
-        $listener = [System.Net.HttpListener]::new();
-        $listener.Prefixes.Add("http://127.0.0.1:4173/");
-        $listener.Start();
-        Write-Host "Local: http://127.0.0.1:4173/index.html";
+        $listener = $null;
+        foreach ($port in 4173..4193) {
+          $candidate = [System.Net.HttpListener]::new();
+          $candidate.Prefixes.Add("http://127.0.0.1:$port/");
+          try {
+            $candidate.Start();
+            $listener = $candidate;
+            break
+          } catch [System.Net.HttpListenerException] {
+            $candidate.Close();
+            if ($_.Exception.NativeErrorCode -notin @(32, 183)) { throw };
+            Write-Warning "Port $port is already in use; trying the next port."
+          }
+        };
+        if ($null -eq $listener) {
+          throw "No available preview port in range 4173-4193."
+        };
+        Write-Host "Local: http://127.0.0.1:$port/index.html";
         try {
           while ($listener.IsListening) {
             $context = $listener.GetContext();
