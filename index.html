@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f1e5f6">
+    <title>2026 마소 학교 축제</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <nav class="navigation" aria-label="주 메뉴">
+        <a class="brand" href="#home" aria-label="2026 마소 학교 축제 홈">
+          <span class="brand-mark" aria-hidden="true">✳</span>
+          <span>마소 학교 축제<span class="brand-year">2026</span></span>
+        </a>
+        <div class="header-actions">
+          <button class="theme-toggle" type="button" aria-label="다크 모드로 전환">다크 모드</button>
+          <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-menu">
+            <span aria-hidden="true">☰</span> 메뉴 열기
+          </button>
+        </div>
+        <ul class="nav-menu" id="nav-menu">
+          <li><a href="#home" aria-current="page">홈</a></li>
+          <li><button type="button" data-coming-soon>시간표</button></li>
+          <li><button type="button" data-coming-soon>부스 안내</button></li>
+          <li><button type="button" data-coming-soon>회차 시간표</button></li>
+          <li><button type="button" data-coming-soon>오시는 길</button></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main id="home">
+      <section class="hero" aria-labelledby="festival-title">
+        <div class="hero-decoration" aria-hidden="true">
+          <span>✳</span><span>✿</span><span>✳</span>
+        </div>
+        <p class="eyebrow">2026 MASO SCHOOL FESTIVAL</p>
+        <h1 id="festival-title">2026 마소<br>학교 축제</h1>
+        <p class="festival-date">
+          <time datetime="2026-12-12T10:00:00+09:00">2026. 12. 12.(토) 10:00</time>~<time datetime="2026-12-12T15:00:00+09:00">15:00</time>
+        </p>
+        <div class="countdown-panel">
+          <p id="festival-status" class="countdown-heading" role="status">축제 시작까지</p>
+          <div class="countdown" id="countdown" role="group" aria-label="축제 시작까지 남은 시간">
+            <span><strong id="days">00</strong><span>일</span></span>
+            <span><strong id="hours">00</strong><span>시</span></span>
+            <span><strong id="minutes">00</strong><span>분</span></span>
+            <span><strong id="seconds">00</strong><span>초</span></span>
+          </div>
+        </div>
+      </section>
+
+      <section class="live-banner" id="live-banner" aria-label="지금 진행 중인 행사" hidden>
+        <span class="live-label"><span class="live-dot" aria-hidden="true"></span>진행 중</span>
+        <p id="live-event" role="status"></p>
+      </section>
+
+      <section class="shortcuts" aria-labelledby="shortcuts-title">
+        <div class="section-heading">
+          <h2 id="shortcuts-title">메뉴 바로가기</h2>
+          <span aria-hidden="true">↗</span>
+        </div>
+        <div class="shortcut-grid">
+          <button class="shortcut-card" type="button" data-coming-soon>
+            <span class="card-icon" aria-hidden="true">◷</span>
+            <span>시간표</span><span class="card-arrow" aria-hidden="true">↗</span>
+          </button>
+          <button class="shortcut-card" type="button" data-coming-soon>
+            <span class="card-icon" aria-hidden="true">⚑</span>
+            <span>부스 안내</span><span class="card-arrow" aria-hidden="true">↗</span>
+          </button>
+          <button class="shortcut-card" type="button" data-coming-soon>
+            <span class="card-icon" aria-hidden="true">▦</span>
+            <span>회차 시간표</span><span class="card-arrow" aria-hidden="true">↗</span>
+          </button>
+          <button class="shortcut-card" type="button" data-coming-soon>
+            <span class="card-icon" aria-hidden="true">⌖</span>
+            <span>오시는 길</span><span class="card-arrow" aria-hidden="true">↗</span>
+          </button>
+        </div>
+      </section>
+
+      <section class="registration" aria-label="체험 신청">
+        <button class="registration-button" type="button" data-coming-soon>
+          체험 신청하기 <span aria-hidden="true">↗</span>
+        </button>
+      </section>
+    </main>
+
+    <dialog id="coming-soon" aria-labelledby="dialog-title">
+      <h2 id="dialog-title">준비중입니다.</h2>
+      <form method="dialog">
+        <button class="dialog-close" type="submit" autofocus>닫기</button>
+      </form>
+    </dialog>
+  </body>
+</html>

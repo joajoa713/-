@@ -1,0 +1,41 @@
+scripts:
+  - name: Run
+    command: >-
+      & {
+        $ErrorActionPreference = "Stop";
+        $root = (Get-Location).Path;
+        $listener = [System.Net.HttpListener]::new();
+        $listener.Prefixes.Add("http://127.0.0.1:4173/");
+        $listener.Start();
+        Write-Host "Local: http://127.0.0.1:4173/index.html";
+        try {
+          while ($listener.IsListening) {
+            $context = $listener.GetContext();
+            try {
+              $path = $context.Request.Url.AbsolutePath;
+              $files = @{
+                "/" = @("index.html", "text/html; charset=utf-8");
+                "/index.html" = @("index.html", "text/html; charset=utf-8");
+                "/style.css" = @("style.css", "text/css; charset=utf-8");
+                "/script.js" = @("script.js", "text/javascript; charset=utf-8")
+              };
+              if ($files.ContainsKey($path)) {
+                $file = $files[$path];
+                $bytes = [System.IO.File]::ReadAllBytes((Join-Path $root $file[0]));
+                $context.Response.ContentType = $file[1];
+                $context.Response.Headers.Add("Cache-Control", "no-store");
+                $context.Response.ContentLength64 = $bytes.Length;
+                $context.Response.OutputStream.Write($bytes, 0, $bytes.Length)
+              } else {
+                $context.Response.StatusCode = 404
+              }
+            } finally {
+              $context.Response.Close()
+            }
+          }
+        } finally {
+          $listener.Close()
+        }
+      }
+server_ready_pattern: 'Local:\s+(http://127\.0\.0\.1:\d+/index\.html)'
+auto_open_in_browser: true
